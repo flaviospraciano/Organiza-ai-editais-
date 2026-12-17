@@ -556,6 +556,13 @@ details.mais summary small{color:var(--soft);font-weight:600}
 .tll{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tll li{display:flex;gap:10px;font-size:.86rem;align-items:baseline}.tll li b{min-width:44px;font-variant-numeric:tabular-nums}
 .tll li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none;transform:translateY(-1px)}.tll li.g::before{background:var(--grn)}.tll li.r::before{background:var(--red)}.tll li.r span{color:var(--red);font-weight:700}.tll li.o::before{background:var(--org)}.tll li.b::before{background:var(--blue)}
 @media (min-width:1100px){.tll{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+/* ===== v4.1: calendário de fotos com miniaturas ===== */
+.cal button[data-ph="1"]{background:var(--fimg) center/cover no-repeat;color:#fff!important;font-size:1.1rem;font-weight:900;position:relative;overflow:hidden;border-color:transparent;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cal button[data-ph="1"]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55));z-index:0}
+.cal button[data-ph="1"]>*{position:relative;z-index:1}.cal button[data-ph="1"] .fbadge{position:absolute;z-index:2}
+.cal button[data-ph="1"].sel{outline:3px solid var(--mata);outline-offset:2px}
+.cal button[data-ph="1"]:hover{filter:brightness(1.08);transform:scale(1.03)}.cal button{transition:transform .15s,filter .15s}
+@media (min-width:1100px){.cal{gap:8px}.cal button{height:auto!important;aspect-ratio:16/10;border-radius:14px;font-size:1rem;justify-content:flex-end;padding-bottom:8px}.cal .h{font-size:.8rem}}
 /* ===== versão desktop: tela cheia com barra lateral ===== */
 @media (min-width:1100px){
  body{--sbw:248px}
@@ -1390,7 +1397,7 @@ function vAgenda(){const p=P(),t=TODAY(),ed=canEdit(p);if(!CAL){const d=new Date
     const semf=ag==="fotos"&&minhas[k]&&k<=t&&!(rg&&rg.f);
     const badge=ag==="fotos"&&rg?(rg.f?`<span class="fbadge">${ic("camera")}${rg.f}</span>`:(rg.d?`<span class="fbadge doc">${ic("file-text")}${rg.d}</span>`:`<span class="fbadge so">${ic("notebook-pen")}</span>`)):"";
     const lab=`${d.getDate()} de ${MES[d.getMonth()]}`+(ag==="acoes"?(L.length?`, ${L.length} ação(ões)`:""):(rg&&rg.f?`, ${rg.f} foto(s)`:semf?", ação sem fotos":""));
-    cells+=`<button data-d="${k}" ${fer?`title="${esc(fer)}"`:""} aria-label="${lab}" class="${dentro?"":"out"} ${k===t?"td":""} ${fer&&ag==="acoes"?"fer":""} ${c0?"has":""} ${semf?"semf":""} ${k===CAL.sel?"sel":""}" ${c0?`style="--dc:${c0}"`:""}>${badge}${MK[k]?`<span class="mkf">${ic(MK[k][0].ic)}</span>`:""}${d.getDate()}${ag==="acoes"?`<span class="dots">${pjs.slice(0,3).map(id=>`<i style="background:${cm[id].cor}"></i>`).join("")}</span>`:""}</button>`;}
+    cells+=`<button data-d="${k}" ${fer?`title="${esc(fer)}"`:""} aria-label="${lab}" class="${dentro?"":"out"} ${k===t?"td":""} ${fer&&ag==="acoes"?"fer":""} ${c0?"has":""} ${semf?"semf":""} ${k===CAL.sel?"sel":""}" ${c0?`style="--dc:${c0}"`:ag==="fotos"&&rg&&rg.capa?`style="--fimg:url(${rg.capa})"`:""} data-ph="${ag==="fotos"&&rg&&rg.capa?1:""}">${badge}${MK[k]?`<span class="mkf">${ic(MK[k][0].ic)}</span>`:""}${d.getDate()}${ag==="acoes"?`<span class="dots">${pjs.slice(0,3).map(id=>`<i style="background:${cm[id].cor}"></i>`).join("")}</span>`:""}</button>`;}
   const leg=[p.id,...[...noMes].filter(x=>x!==p.id)].filter(id=>cm[id]);
   on(()=>{$("cP").onclick=()=>{CAL.m--;if(CAL.m<0){CAL.m=11;CAL.y--;}render();};$("cN").onclick=()=>{CAL.m++;if(CAL.m>11){CAL.m=0;CAL.y++;}render();};
     qa("[data-ag]").forEach(b=>b.onclick=()=>{VIEW.ag=AGM=b.dataset.ag;render();});
