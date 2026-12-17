@@ -1,5 +1,5 @@
 // Service worker do Organiza ai, editais!: funciona sem internet.
-const CACHE = "oa-v40";
+const CACHE = "oa-v41";
 const ARQUIVOS = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "privacidade.html"];
 // bibliotecas guardadas já na instalação, para gerar PDF, planilha e fotos .zip sem internet
 const EXTRAS = [
